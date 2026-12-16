@@ -1,0 +1,6 @@
+# Local publisher private key — never commit. Move it to the GitHub secret
+# REQURV_PUBLISHER_KEY, then delete this file.
+.publisher-key
+
+node_modules/
+.DS_Store

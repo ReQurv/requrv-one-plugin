@@ -1,0 +1,9 @@
+{
+  "id": "example-hello",
+  "name": "Example Hello",
+  "version": "1.0.0",
+  "description": "Greets people the ReQurv way — a minimal skills-only example plugin for the catalog.",
+  "publisher": "ReQurv",
+  "homepage": "https://requrv.example/plugins/example-hello",
+  "permissions": ["skills"]
+}

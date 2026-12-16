@@ -1,0 +1,34 @@
+name: sign-catalog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sign catalog
+        env:
+          REQURV_PUBLISHER_KEY: ${{ secrets.REQURV_PUBLISHER_KEY }}
+        run: node scripts/sign-catalog.mjs
+
+      - name: Commit signed index.json
+        run: |
+          git config user.name "requrv-catalog-ci"
+          git config user.email "catalog-ci@users.noreply.github.com"
+          git add index.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sign catalog [skip ci]"
+            git push
+          fi
