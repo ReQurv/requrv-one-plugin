@@ -88,6 +88,14 @@ function main() {
       )
     }
 
+    // Display metadata is sourced from the manifest (single source of truth); the
+    // index entry only authors the catalog fields (version, publishedAt,
+    // minAppVersion, recommended, categories). CI fills the rest.
+    entry.name = manifest.name
+    entry.description = manifest.description ?? null
+    entry.publisher = manifest.publisher ?? null
+    entry.homepage = manifest.homepage ?? null
+
     const fileMap = new Map()
     for (const f of walkFiles(dir)) {
       const rel = relative(dir, f).split(sep).join('/')

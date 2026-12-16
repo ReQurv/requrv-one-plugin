@@ -29,21 +29,24 @@ plugins/<id>/
 
 ## `index.json` entry
 
-Add an entry with metadata only — CI fills in `files` and `signature`:
+Add an entry with the catalog fields you choose — CI fills in the rest
+(`name`, `description`, `publisher`, `homepage` copied from the manifest, plus
+`files` and `signature`):
 
 ```json
 {
   "id": "my-plugin",
   "version": "1.0.0",
   "publishedAt": "2026-01-01T00:00:00Z",
-  "publisher": "Your Name",
   "minAppVersion": "0.1.0",
   "recommended": false,
   "categories": ["productivity"]
 }
 ```
 
-`id` must match the folder and the manifest; `version` must match the manifest.
+`id` must match the folder and the manifest; `version` must match the manifest
+(CI fails otherwise). Display fields come from `plugin.json`, so don't duplicate
+them here.
 
 ## Signing contract (CI ⇄ app)
 
