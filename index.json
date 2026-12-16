@@ -7,7 +7,19 @@
       "publishedAt": "2026-12-16T00:00:00Z",
       "minAppVersion": "0.1.0",
       "recommended": true,
-      "categories": ["example", "skills"]
+      "categories": [
+        "example",
+        "skills"
+      ],
+      "name": "Example Hello",
+      "description": "Greets people the ReQurv way — a minimal skills-only example plugin for the catalog.",
+      "publisher": "ReQurv",
+      "homepage": "https://requrv.example/plugins/example-hello",
+      "files": {
+        "plugin.json": "5d2639ee5882010b980cc4add9c5c242c47d8736f79596513e7d67911d3a36e5",
+        "skills/hello.md": "22f751477dc11e5deb7dfe25df85bd80d9ff084edce950f00d6f0c4abc8494b5"
+      },
+      "signature": "xf4EYTv4xO8-A6S-KHAGKkqucMsigUkBEQFCuiTHHvE6IU96IuIgm1-HUWm8BWpv7hQSh1vd0S2e1XMYZbv3Cg"
     },
     {
       "id": "example-notes",
@@ -15,7 +27,20 @@
       "publishedAt": "2026-12-16T00:00:00Z",
       "minAppVersion": "0.1.0",
       "recommended": false,
-      "categories": ["example", "ui"]
+      "categories": [
+        "example",
+        "ui"
+      ],
+      "name": "Example Notes",
+      "description": "A tiny notes helper with a sidebar view — demonstrates skills + UI slot.",
+      "publisher": "ReQurv",
+      "homepage": "https://requrv.example/plugins/example-notes",
+      "files": {
+        "plugin.json": "653e36b848f1071fa80439513d5aca73a7209b8ff489716fd8c6b80f3869fa0a",
+        "skills/notes.md": "d65636485a5c938e1cc90fd86da4eb4022e7f6e3fde83de0dc430da1ac23cbc8",
+        "view.html": "0abe8ac3d71b2dcbec05f16f8b754462f7561939d7e734efe1a822560b6467ad"
+      },
+      "signature": "viwWHoiPMcFxPmRw1oqvVyNboblCgtdhcryiPQbACADyUmgWoBrOxPVmn-PiAxZajkvm0U7IJ-Sb4-yJpihBBw"
     }
   ]
 }
