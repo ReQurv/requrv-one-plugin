@@ -2,6 +2,17 @@
   "version": 1,
   "plugins": [
     {
+      "id": "ego-lite",
+      "version": "1.1.0",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "minAppVersion": "0.1.0",
+      "recommended": false,
+      "categories": [
+        "browser",
+        "skills"
+      ]
+    },
+    {
       "id": "remem",
       "version": "1.0.0",
       "publishedAt": "2026-12-17T00:00:00Z",
