@@ -51,7 +51,18 @@
       "categories": [
         "memory",
         "mcp"
-      ]
+      ],
+      "name": "ReMem",
+      "description": "Persistent memory for agents: store, recall and forget durable facts, decisions and preferences through a ReMem server.",
+      "publisher": "ReQurv",
+      "homepage": "https://requrv.example/plugins/remem",
+      "files": {
+        "README.md": "7f23d9a938e9ddd47b2882386dee16f8bb3ea8cc06066d7a08e5843ce8a8f51a",
+        "mcp.json": "fcf258dd7570bbd8b5d28b3b8cbd506472dcf1af1125df3de991f6465fd506c5",
+        "plugin.json": "3204c5f0046bc40f1fe3bd76dc0934531bd10dd49932663ad9c5fcbe3bbd2f29",
+        "skills/remem.md": "2663e0f3bcd2bbeaeb60cc4a8811c87c3e83f74b7ac57d1d1454a5b9ed881b50"
+      },
+      "signature": "mGgqksharygewUxjcO9srhtcweGMv9FwB9rdo_r2TqtA9pKl8lXnxwjYlZoItsorVIRkqbjDJ6o9yzgNf78oDw"
     }
   ]
 }
