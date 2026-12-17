@@ -10,7 +10,16 @@
       "categories": [
         "browser",
         "skills"
-      ]
+      ],
+      "name": "Ego Lite Browser",
+      "description": "Automazione browser con ego lite (ego-browser): apre e opera siti, compila form, clic, screenshot, estrazione dati, login, test web app e QA, usando lo Space isolato dell'agente e i login reali dell'utente. Skill allineata all'entry Skill ufficiale di citrolabs/ego-lite v2.3.0.",
+      "publisher": "ReQurv",
+      "homepage": "https://github.com/citrolabs/ego-lite",
+      "files": {
+        "plugin.json": "bff2cc3b0782d347e16e36b5035266249976b467052da312baf003bac471f210",
+        "skills/ego-browser.md": "5f37c60a2e849906c8507c52ec7b34c0bdb8e2a230d678cd1477400d89fdac8c"
+      },
+      "signature": "rvXJpjnO34uZz1ghY3EepNJcqITptk-ayQ_kyZePyCLy_OL0LrYgHNyzrqcfGDA0dvr0C_zmAoX9kq3XB33ODw"
     },
     {
       "id": "remem",
