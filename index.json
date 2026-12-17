@@ -41,6 +41,17 @@
         "view.html": "0abe8ac3d71b2dcbec05f16f8b754462f7561939d7e734efe1a822560b6467ad"
       },
       "signature": "viwWHoiPMcFxPmRw1oqvVyNboblCgtdhcryiPQbACADyUmgWoBrOxPVmn-PiAxZajkvm0U7IJ-Sb4-yJpihBBw"
+    },
+    {
+      "id": "remem",
+      "version": "1.0.0",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "minAppVersion": "0.2.0",
+      "recommended": true,
+      "categories": [
+        "memory",
+        "mcp"
+      ]
     }
   ]
 }

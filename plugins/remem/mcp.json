@@ -1,0 +1,18 @@
+{
+  "remem": {
+    "command": [
+      "npx",
+      "-y",
+      "mcp-remote",
+      "{{auth.endpoint}}",
+      "--header",
+      "Authorization:Bearer {{auth.apiKey}}"
+    ],
+    "auth": {
+      "fields": [
+        { "name": "endpoint", "label": "ReMem endpoint URL", "secret": false },
+        { "name": "apiKey", "label": "API key", "secret": true }
+      ]
+    }
+  }
+}

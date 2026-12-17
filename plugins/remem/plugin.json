@@ -1,0 +1,9 @@
+{
+  "id": "remem",
+  "name": "ReMem",
+  "version": "1.0.0",
+  "description": "Persistent memory for agents: store, recall and forget durable facts, decisions and preferences through a ReMem server.",
+  "publisher": "ReQurv",
+  "homepage": "https://requrv.example/plugins/remem",
+  "permissions": ["skills", "mcp"]
+}
