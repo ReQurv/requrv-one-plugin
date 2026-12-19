@@ -1,0 +1,9 @@
+{
+  "id": "okf-memory",
+  "name": "OKF Memory",
+  "version": "0.1.0",
+  "description": "Local-first agent memory in the open OKF v0.3 format: Markdown+YAML knowledge bundles with provenance, trust tiers, freshness and lifecycle. Skills okf-generate/okf-consume plus a zero-dependency MCP server (okf_init/scan/get/put/verify/deprecate/lint). Nothing leaves the device.",
+  "publisher": "ReQurv",
+  "homepage": "https://github.com/open-knowledge-format/open-knowledge-format",
+  "permissions": ["skills", "mcp"]
+}

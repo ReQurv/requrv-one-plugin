@@ -26,6 +26,21 @@ plugins/<id>/
   `ui:chat`). Declare the minimum.
 - **MCP servers run arbitrary commands on the member's machine.** An `mcp.json`
   `command` array is reviewed with extra care; prefer well-known, pinned packages.
+  A server may ship inside the plugin (`server/…`) and reference its own folder
+  with the `{{pluginDir}}` token — the whole folder is hashed and signed like
+  any other file.
+
+## Tests
+
+Plugins that ship executable code (for example an MCP server in `server/`)
+must keep the catalog test suite green:
+
+```sh
+npm test
+```
+
+Run it before opening a PR. The suite uses Node's built-in test runner — no
+dependencies to install.
 
 ## `index.json` entry
 

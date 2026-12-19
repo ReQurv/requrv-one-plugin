@@ -22,6 +22,17 @@
       "signature": "rvXJpjnO34uZz1ghY3EepNJcqITptk-ayQ_kyZePyCLy_OL0LrYgHNyzrqcfGDA0dvr0C_zmAoX9kq3XB33ODw"
     },
     {
+      "id": "okf-memory",
+      "version": "0.1.0",
+      "publishedAt": "2026-12-19T00:00:00Z",
+      "minAppVersion": "0.2.0",
+      "recommended": false,
+      "categories": [
+        "memory",
+        "skills"
+      ]
+    },
+    {
       "id": "remem",
       "version": "1.0.0",
       "publishedAt": "2026-12-17T00:00:00Z",
