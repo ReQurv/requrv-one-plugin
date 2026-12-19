@@ -18,7 +18,25 @@ apply the same rules by hand (checklist at the end).
 
 - Project knowledge → bundle `project` (`<working folder>/okf/`).
 - Durable cross-project memory → bundle `global`.
+- Project knowledge shared with the team → bundle `shared:<bundleId>`
+  (synced to every member of the project through the app mesh).
+  `okf_scan` with `bundle: "shared"` enumerates them.
 - When unclear, ask the user which bundle. Never write outside a bundle root.
+
+## Shared project memory (mesh-synced)
+
+`shared:<bundleId>` bundles replicate to every project member: last-write-wins
+per file, no history in the mesh.
+
+- **Prefer append + supersede over in-place edits**: create the new concept and
+  `okf_deprecate` the old one with `superseded_by`. Concurrent in-place edits
+  silently lose one version; the supersede chain keeps the trail and uses the
+  OKF lifecycle.
+- Small, frequent in-place edits are fine — conflicts resolve by timestamp.
+- Human verification on shared bundles: record the member's real `human:<id>`,
+  never a shared or inferred one.
+- `x-requrv-device: <peer>` in the frontmatter is optional (authoring device
+  for audit; the mesh row already carries it).
 
 ## What to capture (and never capture)
 

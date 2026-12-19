@@ -18,12 +18,27 @@ import { scanBundle, trustOf, staleOf, lintBundle, isLegacyVersion, resolveRef }
 import { initBundle, putConcept, verifyConcept, deprecateConcept } from './okf/write.mjs'
 
 const SERVER_NAME = 'okf-memory'
-const SERVER_VERSION = '0.1.0'
+const SERVER_VERSION = '0.2.0'
 const DEFAULT_PROTOCOL = '2025-06-18'
 
 // ── bundle root resolution ─────────────────────────────────────────────────
 
-function resolveRoot(bundleArg) {
+/** Id di un bundle condiviso: stesso charset del validator dell'app (`okfshared.rs`). */
+const SHARED_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/
+
+function sharedDir() {
+  const dir = process.env.OKF_SHARED_DIR
+  if (!dir || !dir.trim()) {
+    throw new Error('bundle "shared" non configurato: OKF_SHARED_DIR non è impostato')
+  }
+  return path.resolve(dir.trim())
+}
+
+/**
+ * Radice di un bundle. `shared` (senza id) è la radice multipla: solo
+ * `okf_scan` la accetta e la enumera; gli altri tool richiedono `shared:<id>`.
+ */
+function resolveRoot(bundleArg, { allowMulti = false } = {}) {
   const arg = bundleArg == null || String(bundleArg).trim() === '' ? 'project' : String(bundleArg).trim()
   if (arg === 'global') {
     const dir = process.env.OKF_GLOBAL_DIR
@@ -32,13 +47,41 @@ function resolveRoot(bundleArg) {
     }
     return path.resolve(dir.trim())
   }
+  if (arg === 'shared') {
+    if (!allowMulti) {
+      throw new Error(
+        'bundle "shared" è solo per okf_scan (enumerazione): per leggere/scrivere usa "shared:<bundleId>"',
+      )
+    }
+    return sharedDir()
+  }
+  if (arg.startsWith('shared:')) {
+    const id = arg.slice('shared:'.length).trim()
+    if (!SHARED_ID_RE.test(id) || id.includes('..')) {
+      throw new Error(`bundle id non valido: ${id}`)
+    }
+    return path.join(sharedDir(), id)
+  }
   if (arg === 'project') return path.resolve(process.cwd(), 'okf')
   if (path.isAbsolute(arg)) return path.resolve(arg)
   return path.resolve(process.cwd(), arg)
 }
 
-function rootHint(root) {
-  return `root: ${root} — per crearla usa okf_init, per la memoria globale usa bundle "global"`
+/** Id dei bundle condivisi presenti (cartelle valide sotto OKF_SHARED_DIR). */
+function listSharedBundleIds() {
+  const dir = sharedDir()
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter(
+      (e) =>
+        e.isDirectory() &&
+        !e.name.startsWith('.') &&
+        SHARED_ID_RE.test(e.name) &&
+        !e.name.includes('..'),
+    )
+    .map((e) => e.name)
+    .sort()
 }
 
 // ── tool implementations ───────────────────────────────────────────────────
@@ -55,11 +98,10 @@ function toolInit(args) {
   return { ok: true, root, ...res }
 }
 
-function toolScan(args) {
-  const root = resolveRoot(args.bundle)
+/** Scan di una singola root → risposta (usata sia da okf_scan che dall'enumerazione shared). */
+function scanBundleResponse(root, args, now, bundleId = null) {
   const inspection = scanBundle(root)
   const legacy = isLegacyVersion(inspection.meta)
-  const now = Date.now()
   let concepts = inspection.concepts.map((c) => {
     const trust = trustOf(c, now)
     const stale = staleOf(c, now)
@@ -98,6 +140,7 @@ function toolScan(args) {
 
   return {
     ok: true,
+    ...(bundleId ? { bundleId } : {}),
     root,
     okfVersion: inspection.meta?.okfVersion ?? null,
     title: inspection.meta?.title ?? null,
@@ -120,6 +163,26 @@ function toolScan(args) {
     })),
     warnings: inspection.warnings,
   }
+}
+
+function toolScan(args) {
+  const raw = args.bundle == null || String(args.bundle).trim() === '' ? 'project' : String(args.bundle).trim()
+  const now = Date.now()
+  if (raw === 'shared') {
+    // Enumerazione: ogni cartella valida sotto OKF_SHARED_DIR è un bundle
+    // (i bundle di progetto sincronizzati via mesh — SPEC app/okf-memory).
+    const root = sharedDir()
+    const bundles = listSharedBundleIds().map((id) => {
+      try {
+        return scanBundleResponse(path.join(root, id), args, now, id)
+      } catch (e) {
+        return { ok: false, bundleId: id, error: e instanceof Error ? e.message : String(e) }
+      }
+    })
+    return { ok: true, root, count: bundles.length, bundles }
+  }
+  const bundleId = raw.startsWith('shared:') ? raw.slice('shared:'.length).trim() : null
+  return scanBundleResponse(resolveRoot(args.bundle), args, now, bundleId)
 }
 
 function toolGet(args) {
@@ -205,7 +268,8 @@ function toolLint(args) {
 const BUNDLE_SCHEMA = {
   type: 'string',
   description:
-    'Bundle root: "project" (<cwd>/okf, default), "global" (durable cross-project memory), or a path.',
+    'Bundle root: "project" (<cwd>/okf, default), "global" (durable cross-project memory), ' +
+    '"shared:<bundleId>" (project bundle synced across members via the app mesh — enumerate with okf_scan bundle "shared"), or a path.',
 }
 
 const TOOLS = [
@@ -231,7 +295,8 @@ const TOOLS = [
   {
     name: 'okf_scan',
     description:
-      'List the concepts of a bundle with computed trust tier, status and freshness. Filters narrow the list.',
+      'List the concepts of a bundle with computed trust tier, status and freshness. Filters narrow the list. ' +
+      'With bundle "shared", enumerates every synced project bundle ({bundles: [...]}), each scanned like a normal one.',
     inputSchema: {
       type: 'object',
       properties: {

@@ -23,7 +23,7 @@
     },
     {
       "id": "okf-memory",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "publishedAt": "2026-12-19T00:00:00Z",
       "minAppVersion": "0.2.0",
       "recommended": false,

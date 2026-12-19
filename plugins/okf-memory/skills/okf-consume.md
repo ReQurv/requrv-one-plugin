@@ -62,6 +62,14 @@ and apply the same rules by hand.
    - Gaps: what the bundle does not cover. If the bundle lacks the answer,
      say so; label general knowledge as general knowledge.
 
+## Shared project memory
+
+`okf_scan` with `bundle: "shared"` enumerates the project bundles synced from
+other members; read one with `shared:<bundleId>` exactly like any root. Remote
+concepts arrive with their author's provenance — report their trust tier like
+any other: a concept another member's agent wrote is unverified until someone
+confirms it. Stay read-only; repairs go through okf-generate.
+
 ## Older bundles
 
 `okf_version` 0.2 or earlier, or absent: path fields without a leading `/` may

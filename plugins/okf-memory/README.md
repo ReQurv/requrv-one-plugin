@@ -19,18 +19,21 @@ first-class fields. No service, no backend, no data leaving the device.
   `okf_deprecate`, `okf_lint`. Trust tiers, staleness, path resolution, and
   conformance are computed by code, not estimated by the model. Writes are
   line-oriented: unknown keys and untouched values stay byte-identical.
+  The `shared:<bundleId>` roots expose the project bundles the app syncs
+  across members (`okf_scan` with `bundle: "shared"` enumerates them).
 
 ## Where memory lives
 
-| Root      | Location                          | Use it for                                  |
-| --------- | --------------------------------- | ------------------------------------------- |
-| `project` | `<working folder>/okf/`           | Knowledge about the current project         |
-| `global`  | app data dir `okf/` (via env)     | Durable memory across projects and chats    |
+| Root          | Location                         | Use it for                                              |
+| ------------- | -------------------------------- | ------------------------------------------------------- |
+| `project`     | `<working folder>/okf/`          | Private knowledge about the current project             |
+| `global`      | app data dir `okf/` (via env)    | Durable memory across projects and chats                |
+| `shared:<id>` | app data dir `okf-shared/<id>/`  | Project knowledge synced to every project member via the mesh |
 
-Bundles are plain folders: `git init` inside one gives you history,
-attribution, backups, and sharing (the OKF distribution model). The app's
-encrypted backup covers database tables only — **not** these files — so a
-bundled git repository is the recommended safety net.
+Shared bundles replicate device-to-device (last-write-wins per file, no history
+in the mesh): prefer append + supersede over in-place edits there. Bundles are
+plain folders; the app's encrypted backup covers database tables only — **not**
+these files (yet) — so copy a bundle if you need a snapshot.
 
 ## Using it
 
@@ -48,8 +51,9 @@ bundled git repository is the recommended safety net.
 
 ## Privacy
 
-- Everything stays on this device: no credentials, no external endpoints,
-  nothing is sent anywhere. Memory content travels only through your own LLM
-  calls when an agent uses it.
+- No credentials, no external endpoints, no third-party services. `project`
+  and `global` bundles stay on this device. `shared:<id>` bundles travel
+  device-to-device over the organization mesh — exactly like chats and
+  projects, members only — when the project is shared.
 - The server script is part of the signed catalog (its hash is covered by the
   ReQurv publisher signature verified at install).

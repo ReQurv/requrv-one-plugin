@@ -1,6 +1,9 @@
 {
   "okf": {
     "command": ["node", "{{pluginDir}}/server/index.mjs"],
-    "env": { "OKF_GLOBAL_DIR": "{{pluginDir}}/../../okf" }
+    "env": {
+      "OKF_GLOBAL_DIR": "{{pluginDir}}/../../okf",
+      "OKF_SHARED_DIR": "{{pluginDir}}/../../okf-shared"
+    }
   }
 }

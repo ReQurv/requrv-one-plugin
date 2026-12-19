@@ -13,6 +13,7 @@ const SERVER = fileURLToPath(new URL('../plugins/okf-memory/server/index.mjs', i
 let tmp
 let projectDir
 let globalDir
+let sharedDir
 let child
 let nextId = 1
 const pending = new Map()
@@ -20,7 +21,7 @@ const pending = new Map()
 function start() {
   child = spawn(process.execPath, [SERVER], {
     cwd: projectDir,
-    env: { ...process.env, OKF_GLOBAL_DIR: globalDir },
+    env: { ...process.env, OKF_GLOBAL_DIR: globalDir, OKF_SHARED_DIR: sharedDir },
     stdio: ['pipe', 'pipe', 'pipe'],
   })
   let buf = ''
@@ -66,6 +67,7 @@ before(() => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'okf-proto-'))
   projectDir = path.join(tmp, 'project')
   globalDir = path.join(tmp, 'global')
+  sharedDir = path.join(tmp, 'shared')
   fs.mkdirSync(projectDir, { recursive: true })
   start()
 })
@@ -223,6 +225,82 @@ describe('memory flow (global bundle)', () => {
         })
         orphan.stdin.write(
           `${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'okf_scan', arguments: { bundle: 'global' } } })}\n`,
+        )
+        setTimeout(() => reject(new Error('timeout')), 10_000).unref?.()
+      })
+      assert.equal(res.result.isError, true)
+      assert.match(res.result.content[0].text, /non configurato/)
+    } finally {
+      orphan.kill()
+    }
+  })
+})
+
+describe('shared project bundles (mesh-synced)', () => {
+  it('inits, writes, enumerates and reads a shared bundle', async () => {
+    const init = await callTool('okf_init', {
+      bundle: 'shared:proj-1',
+      title: 'Project memory',
+      description: 'Shared project memory, synced across members.',
+    })
+    assert.equal(init.isError, false)
+    assert.ok(fs.existsSync(path.join(sharedDir, 'proj-1', 'index.md')))
+
+    const put = await callTool('okf_put', {
+      bundle: 'shared:proj-1',
+      id: 'decisions/use-bun',
+      type: 'Decision',
+      title: 'Use bun',
+      body: 'We use bun.',
+      generated_by: 'requrv-one/test-model',
+    })
+    assert.equal(put.isError, false)
+    assert.equal(put.data.created, true)
+
+    // enumerazione: bundle "shared" → tutti i bundle sincronizzati
+    const scanAll = await callTool('okf_scan', { bundle: 'shared' })
+    assert.equal(scanAll.isError, false)
+    assert.equal(scanAll.data.count, 1)
+    assert.equal(scanAll.data.bundles[0].bundleId, 'proj-1')
+    assert.equal(scanAll.data.bundles[0].count, 1)
+    assert.equal(scanAll.data.bundles[0].concepts[0].id, 'decisions/use-bun')
+
+    // scan singolo + get + lint sulla root shared:<id>
+    const scan = await callTool('okf_scan', { bundle: 'shared:proj-1' })
+    assert.equal(scan.data.bundleId, 'proj-1')
+    const get = await callTool('okf_get', { bundle: 'shared:proj-1', id: 'decisions/use-bun' })
+    assert.equal(get.isError, false)
+    assert.ok(get.data.body.includes('We use bun.'))
+    const lint = await callTool('okf_lint', { bundle: 'shared:proj-1' })
+    assert.equal(lint.data.counts.errors, 0)
+  })
+
+  it('rejects bare "shared" on non-scan tools and invalid ids', async () => {
+    const put = await callTool('okf_put', { bundle: 'shared', id: 'x', type: 'T' })
+    assert.equal(put.isError, true)
+    assert.match(put.text, /shared:<bundleId>/)
+
+    const bad = await callTool('okf_scan', { bundle: 'shared:../escape' })
+    assert.equal(bad.isError, true)
+    assert.match(bad.text, /non valido/)
+  })
+
+  it('reports a missing OKF_SHARED_DIR clearly', async () => {
+    const orphan = spawn(process.execPath, [SERVER], {
+      cwd: projectDir,
+      env: { PATH: process.env.PATH },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    })
+    try {
+      const res = await new Promise((resolve, reject) => {
+        let buf = ''
+        orphan.stdout.on('data', (chunk) => {
+          buf += chunk.toString()
+          const idx = buf.indexOf('\n')
+          if (idx >= 0) resolve(JSON.parse(buf.slice(0, idx)))
+        })
+        orphan.stdin.write(
+          `${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'okf_scan', arguments: { bundle: 'shared:proj-1' } } })}\n`,
         )
         setTimeout(() => reject(new Error('timeout')), 10_000).unref?.()
       })
