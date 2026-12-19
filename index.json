@@ -32,21 +32,21 @@
         "skills"
       ],
       "name": "OKF Memory",
-      "description": "Local-first agent memory in the open OKF v0.3 format: Markdown+YAML knowledge bundles with provenance, trust tiers, freshness and lifecycle. Skills okf-generate/okf-consume plus a zero-dependency MCP server (okf_init/scan/get/put/verify/deprecate/lint). Nothing leaves the device.",
+      "description": "Local-first agent memory in the open OKF v0.3 format: Markdown+YAML knowledge bundles with provenance, trust tiers, freshness and lifecycle. Skills okf-generate/okf-consume plus a zero-dependency MCP server (okf_init/scan/get/put/verify/deprecate/lint). Project bundles sync across members via the app mesh. Nothing leaves the device.",
       "publisher": "ReQurv",
       "homepage": "https://github.com/open-knowledge-format/open-knowledge-format",
       "files": {
-        "README.md": "94697d2d521363e75d098e5d0ea257488467c72cb483aec4d51feda532f498d9",
-        "mcp.json": "41e19dbb5d89c354de3cb1f9ecdcd1166512eaaa2695c1c238c520b311426a1b",
-        "plugin.json": "f5b072739394ce517f411196acec6654553f7d8ec0a32ccd76a6225c4a3fab08",
-        "server/index.mjs": "aa2d0bb17c32a98f45484e0af5cc3798874d18f5fd6b52146f459f0d8c58954b",
+        "README.md": "1c0e280253512113be571e32a73fd96e1afc87fc8be9d65e31c26fb65cd79f04",
+        "mcp.json": "34012cfd236f342a820465e2fe4577dce91996c4b48928fd35d932599b450837",
+        "plugin.json": "8d5eda517b5ba3368c0f8444bc60149efecf399b689e89ed700c2dd79d71bfc5",
+        "server/index.mjs": "8edb70afadfb2d251b9713b7774a7a5238e7e209fc4bdeab91b4c24a828ec94b",
         "server/okf/core.mjs": "45984ffaa3c7edfa4018e15d2de7cfd727ef3c0137df903fbc71b60cc1ee51a8",
         "server/okf/frontmatter.mjs": "d3cb5bbcb5c04765c1e146b2292dd07f3a05fd437a13b0a07d584e3226e449c0",
         "server/okf/write.mjs": "726b22d52f18c752663de1ab5f0bee533ba9d612ac90e648dba914e50b53df16",
-        "skills/okf-consume.md": "0c750d4b7bc49c90a6a40cdaefd81ce6d762b0e9291c2eeb3ac7312e020d828a",
-        "skills/okf-generate.md": "ff6e53547b2de1a96da4a2bd3bceb84ec5eb52996c7a5dc0f93f38496a135e1f"
+        "skills/okf-consume.md": "7476867b9b2a11a913b71c4ee86e8fcbc393ed544681018a321bf79ad9da46c7",
+        "skills/okf-generate.md": "b74e1cc753d6ae21bcefad50e6989fbe8d9680113f55bb354a02f91badbbcdb3"
       },
-      "signature": "2mf6U8tAfxP3jcd2HxYBnfVNGqzIn6kU9xxQHSCpMBct48XypqIZwy0VNRWK6PZPJB15j7F1Zyr6a5JxZgCgDA"
+      "signature": "-soweHQnMYUdx6x8n6gopRl2OT98sk_r69qqj8OMJEGGw1R_984MUiVGdI7mBIR2uYeppIZ3dQy6RdzKDxf7BA"
     },
     {
       "id": "remem",
